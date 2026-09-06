@@ -4,27 +4,45 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/png" href="/logo.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="PCD — Prestige Creative Displays. Manyetik levitasyon vitrin ve stant sistemleri ile ürünlerinizi havada sergileyin." />
-    <title>PCD — Ürünlerinizi Havada Sergileyin</title>
+    <meta name="description" content="PCD (Prestige Creative Displays) — manyetik levitasyon stant ve uçan vitrin sistemleri. Ürünlerinizi havada, çekiciliği artmış şekilde sergileyin; mağaza, fuar ve lansmanlar için premium levitasyon standı." />
+    <meta name="keywords" content="manyetik levitasyon stant, uçan stant, levitasyon vitrin, havada yüzen ürün standı, manyetik vitrin, levitasyon teşhir standı, PCD, Prestige Creative Displays" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://pcdlab.store/" />
+    <title>Manyetik Levitasyon Stant | Uçan Vitrin Sistemleri — PCD</title>
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="tr_TR" />
+    <meta property="og:url" content="https://pcdlab.store/" />
+    <meta property="og:site_name" content="PCD — Prestige Creative Displays" />
+    <meta property="og:title" content="Manyetik Levitasyon Stant | Uçan Vitrin Sistemleri — PCD" />
+    <meta property="og:description" content="Ürünlerinizi manyetik levitasyon teknolojisiyle havada sergileyin. Mağaza, fuar ve lansmanlar için premium uçan stant sistemleri." />
+    <meta property="og:image" content="https://pcdlab.store/logo.png" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Manyetik Levitasyon Stant | Uçan Vitrin Sistemleri — PCD" />
+    <meta name="twitter:description" content="Ürünlerinizi manyetik levitasyon teknolojisiyle havada sergileyin. Mağaza, fuar ve lansmanlar için premium uçan stant sistemleri." />
+    <meta name="twitter:image" content="https://pcdlab.store/logo.png" />
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "Prestige Creative Displays",
+        "alternateName": "PCD",
+        "url": "https://pcdlab.store/",
+        "logo": "https://pcdlab.store/logo.png",
+        "email": "prestige.pcd@gmail.com",
+        "sameAs": ["https://instagram.com/pcd.lab"],
+        "description": "PCD manyetik levitasyon stantları ile vitrinlerinizi, fuar alanlarınızı ve ürün lansmanlarınızı daha dikkat çekici hale getirir."
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
-    <!-- Netlify Identity: /admin panel davet ve giriş yönlendirmesi -->
-    <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
-    <script>
-      if (window.netlifyIdentity) {
-        window.netlifyIdentity.on('init', (user) => {
-          if (!user) {
-            window.netlifyIdentity.on('login', () => {
-              document.location.href = '/admin/'
-            })
-          }
-        })
-      }
-    </script>
   </body>
 </html>
