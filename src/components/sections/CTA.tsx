@@ -35,7 +35,8 @@ export default function CTA() {
           body: new FormData(e.currentTarget),
           headers: { Accept: 'application/json' },
         })
-        if (res.ok) {
+        const data = await res.json().catch(() => null)
+        if (res.ok && data?.success) {
           setSubmitted(true)
         } else {
           setError(true)
