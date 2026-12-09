@@ -7,6 +7,14 @@
     <link rel="icon" type="image/png" href="/logo.png" />
     <title>PCD — İçerik Yönetimi</title>
 
+    <!-- Decap, config.yml'i varsayılan olarak GÖRELİ adresten arar. Site
+         adresleri sonunda "/" olmadan sunulduğu için (wrangler.jsonc →
+         html_handling: drop-trailing-slash) sayfa /admin olarak açılıyor ve
+         göreli arama /config.yml'e düşüyordu; orası da SPA yedeğiyle ana
+         sayfanın HTML'ini döndürünce CMS "config hatası" veriyordu.
+         Mutlak adres vererek bunu adresin biçiminden bağımsız hale getiriyoruz. -->
+    <link href="/admin/config.yml" type="text/yaml" rel="cms-config-url" />
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
