@@ -1,6 +1,21 @@
+# Decap CMS yapılandırması — PCD (Prestige Creative Displays)
+#
+# Kimlik doğrulama: GitHub backend + bu sitenin kendi Cloudflare Worker'ında
+# barınan OAuth uç noktaları (/oauth ve /oauth/callback) üzerinden yapılır.
+# local_backend BİLEREK ayarlanmadı: panel artık gerçek GitHub OAuth akışını
+# kullanıyor, `npx decap-server` ile yerel test akışı devre dışı.
+#
+# backend.base_url burada YOK: public/admin/index.html içindeki CMS.init()
+# çağrısı bunu çalışma anında window.location.origin'den hesaplayıp bu
+# config'in üzerine yazıyor (merge). Böylece Worker'ın OAuth'u sunduğu
+# origin (= sitenin kendi origin'i) elle yazılıp güncel tutulmak zorunda
+# kalmıyor; domain/preview URL değişse bile otomatik doğru olur.
+
 backend:
-  name: git-gateway
+  name: github
+  repo: enescosk/samet
   branch: main
+  auth_endpoint: oauth
   commit_messages:
     create: 'İçerik: {{collection}} "{{slug}}" eklendi'
     update: 'İçerik: {{collection}} "{{slug}}" güncellendi'
@@ -8,9 +23,10 @@ backend:
     uploadMedia: 'Görsel yüklendi: {{path}}'
     deleteMedia: 'Görsel silindi: {{path}}'
 
-# Yerel test için: terminalde `npx decap-server` çalıştırın, panel
-# http://localhost:5173/admin adresinden git olmadan çalışır.
-local_backend: true
+# Panelin üst kısmında görünen logo ve "siteyi görüntüle" linki.
+logo_url: /logo.png
+site_url: https://pcdlab.store
+display_url: https://pcdlab.store
 
 media_folder: "public/uploads"
 public_folder: "/uploads"
@@ -27,18 +43,18 @@ collections:
         label: "Marka & İletişim"
         file: "src/data/brand.json"
         fields:
-          - { name: "name", label: "Kısa Ad", widget: "string" }
-          - { name: "fullName", label: "Tam Ad", widget: "string" }
-          - { name: "tagline", label: "Slogan", widget: "string" }
-          - { name: "headline", label: "Ana Başlık (Hero)", widget: "string" }
-          - { name: "description", label: "Açıklama (Hero)", widget: "text" }
-          - { name: "short", label: "Kısa Açıklama (Footer)", widget: "text" }
-          - { name: "ctaPrimary", label: "Birincil Buton Metni", widget: "string" }
-          - { name: "ctaSecondary", label: "İkincil Buton Metni", widget: "string" }
-          - { name: "instagram", label: "Instagram Kullanıcı Adı", widget: "string" }
-          - { name: "instagramUrl", label: "Instagram Linki", widget: "string" }
-          - { name: "email", label: "E-posta", widget: "string" }
-          - { name: "formEndpoint", label: "Form Endpoint (opsiyonel)", widget: "string", required: false }
+          - { name: "name", label: "Kısa Ad", widget: "string", hint: "Örn: PCD — logonun yanında ve kısa alanlarda kullanılır." }
+          - { name: "fullName", label: "Tam Ad", widget: "string", hint: "Şirketin tam adı, örn: Prestige Creative Displays." }
+          - { name: "tagline", label: "Slogan", widget: "string", hint: "Kısa, akılda kalıcı marka sloganı." }
+          - { name: "headline", label: "Ana Başlık (Hero)", widget: "string", hint: "Ana sayfanın en üstünde büyük yazan başlık." }
+          - { name: "description", label: "Açıklama (Hero)", widget: "text", hint: "Ana başlığın altındaki tanıtım metni." }
+          - { name: "short", label: "Kısa Açıklama (Footer)", widget: "text", hint: "Sayfanın alt kısmında (footer) görünen kısa açıklama." }
+          - { name: "ctaPrimary", label: "Birincil Buton Metni", widget: "string", hint: "Örn: Teklif Al." }
+          - { name: "ctaSecondary", label: "İkincil Buton Metni", widget: "string", hint: "Örn: Modelleri Keşfet." }
+          - { name: "instagram", label: "Instagram Kullanıcı Adı", widget: "string", hint: "Örn: @pcd.lab (başında @ ile)." }
+          - { name: "instagramUrl", label: "Instagram Linki", widget: "string", hint: "Instagram profilinin tam adresi (https:// ile başlar)." }
+          - { name: "email", label: "E-posta", widget: "string", hint: "İletişim formunda ve footer'da görünen e-posta adresi." }
+          - { name: "formEndpoint", label: "Form Endpoint (opsiyonel)", widget: "string", required: false, hint: "Teklif formunun gönderildiği adres. Ne olduğundan emin değilseniz değiştirmeyin." }
 
   - name: "referanslar"
     label: "Referanslar / Markalar"
@@ -54,11 +70,11 @@ collections:
             label_singular: "Marka"
             widget: "list"
             fields:
-              - { name: "name", label: "Marka Adı", widget: "string" }
-              - { name: "logo", label: "Marka Logosu (opsiyonel)", widget: "image", required: false }
-              - { name: "image", label: "Proje Görseli (opsiyonel)", widget: "image", required: false }
-              - { name: "description", label: "Açıklama", widget: "text", required: false }
-              - { name: "url", label: "Web Sitesi (opsiyonel)", widget: "string", required: false }
+              - { name: "name", label: "Marka Adı", widget: "string", hint: "Referans/müşteri firmanın adı." }
+              - { name: "logo", label: "Marka Logosu (opsiyonel)", widget: "image", required: false, hint: "Firmanın logosu. Boş bırakılabilir." }
+              - { name: "image", label: "Proje Görseli (opsiyonel)", widget: "image", required: false, hint: "Bu firma için üretilen standın fotoğrafı." }
+              - { name: "description", label: "Açıklama", widget: "text", required: false, hint: "Bu firma için ne yaptığınızı anlatan kısa metin." }
+              - { name: "url", label: "Web Sitesi (opsiyonel)", widget: "string", required: false, hint: "Firmanın web sitesi veya Instagram gönderisi linki." }
 
   - name: "urunler"
     label: "Ürün Modelleri"
@@ -74,16 +90,17 @@ collections:
             label_singular: "Model"
             widget: "list"
             fields:
-              - { name: "name", label: "Model Adı / Kodu", widget: "string" }
-              - { name: "height", label: "Uçuş Yüksekliği", widget: "string" }
-              - { name: "capacity", label: "Kapasite", widget: "string" }
-              - { name: "description", label: "Açıklama", widget: "text" }
+              - { name: "name", label: "Model Adı / Kodu", widget: "string", hint: "Örn: PCD500." }
+              - { name: "height", label: "Uçuş Yüksekliği", widget: "string", hint: "Örn: 4 cm." }
+              - { name: "capacity", label: "Kapasite", widget: "string", hint: "Örn: 500 gram." }
+              - { name: "description", label: "Açıklama", widget: "text", hint: "Modelin kısa tanıtım metni." }
               - name: "uses"
                 label: "Kullanım Alanları"
                 widget: "list"
+                hint: "Bu modelin kullanıldığı ürün türleri, her satıra bir tane."
                 field: { name: "use", label: "Alan", widget: "string" }
-              - { name: "image", label: "Görsel", widget: "image" }
-              - { name: "highlighted", label: "Öne Çıkan (Popüler rozet)", widget: "boolean", default: false }
+              - { name: "image", label: "Görsel", widget: "image", hint: "Ürün fotoğrafı.", media_folder: "public/products", public_folder: "/products" }
+              - { name: "highlighted", label: "Öne Çıkan (Popüler rozet)", widget: "boolean", default: false, hint: "Açarsanız bu modelin üzerinde 'Popüler' rozeti görünür." }
 
   - name: "projeler"
     label: "Özel Projeler"
@@ -99,10 +116,10 @@ collections:
             label_singular: "Proje"
             widget: "list"
             fields:
-              - { name: "label", label: "Başlık", widget: "string" }
-              - { name: "description", label: "Açıklama", widget: "text" }
-              - { name: "src", label: "Görsel", widget: "image" }
-              - { name: "alt", label: "Görsel Alt Metni (SEO)", widget: "string" }
+              - { name: "label", label: "Başlık", widget: "string", hint: "Galeri kartının başlığı, örn: Kuyumcu Vitrinleri." }
+              - { name: "description", label: "Açıklama", widget: "text", hint: "Kartın altında görünen açıklama metni." }
+              - { name: "src", label: "Görsel", widget: "image", hint: "Galeri kartında gösterilecek fotoğraf." }
+              - { name: "alt", label: "Görsel Alt Metni (SEO)", widget: "string", hint: "Görseli tanımlayan kısa metin (görme engelliler ve arama motorları için)." }
 
   - name: "sss"
     label: "Sıkça Sorulan Sorular"
@@ -119,7 +136,7 @@ collections:
             widget: "list"
             fields:
               - { name: "question", label: "Soru", widget: "string" }
-              - { name: "answer", label: "Cevap", widget: "text" }
+              - { name: "answer", label: "Cevap", widget: "text", hint: "Markdown biçimlendirmesi (başlık, kalın yazı, liste) desteklenir." }
 
   - name: "bolumler"
     label: "Diğer Bölümler"
@@ -135,7 +152,7 @@ collections:
             label_singular: "Fayda"
             widget: "list"
             fields:
-              - { name: "icon", label: "İkon (emoji)", widget: "string" }
+              - { name: "icon", label: "İkon (emoji)", widget: "string", hint: "Tek bir emoji yapıştırın, örn: ✨" }
               - { name: "title", label: "Başlık", widget: "string" }
               - { name: "description", label: "Açıklama", widget: "text" }
       - name: "features"
@@ -147,7 +164,7 @@ collections:
             label_singular: "Avantaj"
             widget: "list"
             fields:
-              - { name: "icon", label: "İkon (emoji)", widget: "string" }
+              - { name: "icon", label: "İkon (emoji)", widget: "string", hint: "Tek bir emoji yapıştırın, örn: 🎯" }
               - { name: "title", label: "Başlık", widget: "string" }
               - { name: "description", label: "Açıklama", widget: "text" }
       - name: "steps"
@@ -159,7 +176,7 @@ collections:
             label_singular: "Adım"
             widget: "list"
             fields:
-              - { name: "number", label: "Adım No", widget: "string" }
+              - { name: "number", label: "Adım No", widget: "string", hint: "Örn: 01, 02, 03." }
               - { name: "title", label: "Başlık", widget: "string" }
               - { name: "description", label: "Açıklama", widget: "text" }
       - name: "sectors"
@@ -171,6 +188,6 @@ collections:
             label_singular: "Sektör"
             widget: "list"
             fields:
-              - { name: "icon", label: "İkon (emoji)", widget: "string" }
+              - { name: "icon", label: "İkon (emoji)", widget: "string", hint: "Tek bir emoji yapıştırın, örn: 💍" }
               - { name: "name", label: "Sektör Adı", widget: "string" }
               - { name: "detail", label: "Detay", widget: "string" }

@@ -1,0 +1,31 @@
+{
+  "siteUrl": "https://pcdlab.store",
+  "defaultImage": "/logo.png",
+  "pages": {
+    "home": {
+      "path": "/",
+      "title": "Manyetik Levitasyon Stant | Uçan Vitrin Sistemleri — PCD",
+      "description": "PCD (Prestige Creative Displays) — manyetik levitasyon stant ve uçan vitrin sistemleri. Ürünlerinizi havada, çekiciliği artmış şekilde sergileyin; mağaza, fuar ve lansmanlar için premium levitasyon standı."
+    },
+    "levitasyon": {
+      "path": "/manyetik-levitasyon-stant",
+      "title": "Manyetik Levitasyon Stant Nedir? Nasıl Çalışır? | PCD",
+      "description": "Manyetik levitasyon standı ürünleri temassız biçimde havada tutar ve döndürür. Uçan stant teknolojisinin nasıl çalıştığını, kapasite ve uçuş yüksekliği seçimini anlatıyoruz."
+    },
+    "urunler": {
+      "path": "/urunler",
+      "title": "Uçan Stant Modelleri — Manyetik Levitasyon Stant Fiyatları | PCD",
+      "description": "200 gramdan 2 kilograma, 2 cm'den 8 cm uçuş yüksekliğine kadar tüm PCD manyetik levitasyon stant modelleri. Ürününüze uygun modeli karşılaştırarak seçin."
+    },
+    "sektorler": {
+      "path": "/sektorler",
+      "title": "Sektörlere Göre Levitasyon Stant Uygulamaları | PCD",
+      "description": "Kuyumcudan fuar standına, optikten parfüm vitrinine kadar manyetik levitasyon standının sektörel kullanım alanları ve her sektör için önerilen modeller."
+    },
+    "sss": {
+      "path": "/sss",
+      "title": "Sıkça Sorulan Sorular — Uçan Stant Hakkında Her Şey | PCD",
+      "description": "Manyetik levitasyon standı nasıl çalışır, elektrik tüketimi nedir, kurulum nasıl yapılır, fiyatı nedir? Uçan stant hakkında en çok sorulan soruların cevapları."
+    }
+  }
+}

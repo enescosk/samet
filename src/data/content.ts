@@ -17,20 +17,33 @@ export type Benefit = { icon: string; title: string; description: string }
 export type Feature = { icon: string; title: string; description: string }
 export type Step = { number: string; title: string; description: string }
 export type Product = {
+  slug: string
   name: string
   height: string
   capacity: string
   description: string
+  intro: string
+  seoTitle: string
+  seoDescription: string
   uses: string[]
   image: string
   highlighted: boolean
 }
 export type Project = { label: string; description: string; src: string; alt: string }
-export type Sector = { icon: string; name: string; detail: string }
+export type Sector = {
+  slug: string
+  icon: string
+  name: string
+  detail: string
+  intro: string
+  points: string[]
+  seoTitle: string
+  seoDescription: string
+}
 export type Faq = { question: string; answer: string }
 export type Reference = {
   name: string
-  logo: string
+  logo?: string
   image?: string
   description?: string
   url?: string

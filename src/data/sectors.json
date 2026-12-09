@@ -1,13 +1,130 @@
 {
   "items": [
-    { "icon": "💍", "name": "Kuyumcular", "detail": "Yüzük, kolye, pırlanta sergileme" },
-    { "icon": "🌸", "name": "Parfüm & Kozmetik", "detail": "Lüks vitrin ve lansman" },
-    { "icon": "🏛️", "name": "Fuar Stantları", "detail": "Tanıtım ve etkinlikler" },
-    { "icon": "🦷", "name": "Diş Klinikleri", "detail": "Uçan diş maketi sunumu" },
-    { "icon": "👓", "name": "Optik Mağazaları", "detail": "Gözlük çerçeve teşhiri" },
-    { "icon": "☕", "name": "Kafe & Tatlı", "detail": "Yenilikçi ürün sunumu" },
-    { "icon": "🛍️", "name": "AVM Mağazaları", "detail": "Dikkat çekici vitrinler" },
-    { "icon": "🏢", "name": "Kurumsal Promosyon", "detail": "Logolu özel maketler" },
-    { "icon": "🎨", "name": "Reklam & Mimarlık", "detail": "Konsept tasarım iş birlikleri" }
+    {
+      "slug": "kuyumcu",
+      "icon": "💍",
+      "name": "Kuyumcular",
+      "detail": "Yüzük, kolye, pırlanta sergileme",
+      "intro": "Kuyumcu vitrinlerinde en büyük sorun, onlarca parlak ürünün birbirini bastırmasıdır. Manyetik levitasyon standı bu sorunu tek hamlede çözer: havada yavaşça dönen tek bir yüzük, yanındaki yirmi parçanın hepsinden daha fazla dikkat toplar.",
+      "points": [
+        "Havada dönen ürün, vitrin ışığını her açıdan yakalar; pırlanta ve taş parlaklığı sabit teşhire göre belirgin şekilde artar.",
+        "Temassız sunum, ürünün lüks algısını yükseltir — müşteri fiyatı sormadan önce ürünü özel olarak konumlandırmış olursunuz.",
+        "Yüzük ve küçük takı için PCD200 veya PCD350-L, takı mankeni ve ağır setler için PCD500 ya da PCD1000 uygundur."
+      ],
+      "seoTitle": "Kuyumcu Vitrini için Manyetik Levitasyon Stant | PCD",
+      "seoDescription": "Yüzük, kolye ve pırlantayı havada döndürerek sergileyin. Kuyumcu vitrinleri için manyetik levitasyon standı ile ürününüz vitrinin tek odak noktası olur."
+    },
+    {
+      "slug": "parfum-kozmetik",
+      "icon": "🌸",
+      "name": "Parfüm & Kozmetik",
+      "detail": "Lüks vitrin ve lansman",
+      "intro": "Parfüm satışı büyük ölçüde şişenin kendisine, yani tasarıma dayanır. Levitasyon standı şişeyi 360 derece döndürerek tasarımın her detayını gösterir; müşteri ürünü eline almadan önce onu çoktan incelemiş olur.",
+      "points": [
+        "Dönen şişe, flakon tasarımını ve etiketi her açıdan görünür kılar.",
+        "Yeni koku lansmanlarında masanın merkezine konulduğunda doğal bir toplanma noktası oluşturur.",
+        "Standart parfüm şişeleri için PCD350-L veya PCD500 yeterlidir; büyük hacimli şişelerde PCD1000 önerilir."
+      ],
+      "seoTitle": "Parfüm ve Kozmetik Teşhiri için Uçan Stant | PCD",
+      "seoDescription": "Parfüm şişesini havada sergileyen manyetik levitasyon standı. Kozmetik vitrinleri, lansman masaları ve mağaza içi teşhir için premium uçan vitrin çözümü."
+    },
+    {
+      "slug": "fuar-standi",
+      "icon": "🏛️",
+      "name": "Fuar Stantları",
+      "detail": "Tanıtım ve etkinlikler",
+      "intro": "Fuarda rekabet ürünle değil, dikkatle olur. Yüzlerce standın arasında ziyaretçiyi durduran şey hareket ve alışılmadıklıktır — havada dönen bir ürün her ikisini birden sağlar.",
+      "points": [
+        "Uzaktan fark edilir: hareket, insan gözünün en hızlı tepki verdiği uyarandır.",
+        "Ziyaretçi standınızda durur, fotoğraf çeker ve paylaşır; stant yatırımınız sosyal medyada karşılıksız yayılır.",
+        "Fuar uygulamalarında genellikle yüksek kapasite gerekir: PCD1000 ve PCD2000 modelleri bu senaryo için üretilmiştir."
+      ],
+      "seoTitle": "Fuar Standı için Manyetik Levitasyon Teşhir Sistemi | PCD",
+      "seoDescription": "Fuar stantlarında ürününüzü havada sergileyin. Manyetik levitasyon standı, kalabalık fuar salonlarında standınızı uzaktan fark edilir hale getirir."
+    },
+    {
+      "slug": "dis-klinigi",
+      "icon": "🦷",
+      "name": "Diş Klinikleri",
+      "detail": "Uçan diş maketi sunumu",
+      "intro": "Diş kliniklerinde hasta bekleme süresi, doğru anlatımla güvene dönüştürülebilir. Havada dönen bir implant ya da diş maketi, hastanın tedaviyi gözüyle anlamasını sağlar.",
+      "points": [
+        "İmplant ve protez maketleri, dönen sunumla her açıdan incelenebilir hale gelir.",
+        "Bekleme salonunda hastanın ilgisini çeker; tedavi anlatımı için doğal bir başlangıç noktası olur.",
+        "Maket ağırlıkları düşük olduğundan PCD200 veya PCD350H çoğu klinik için yeterlidir."
+      ],
+      "seoTitle": "Diş Kliniği için Uçan Maket Standı | PCD Levitasyon",
+      "seoDescription": "Diş kliniklerinde implant ve diş maketini havada sergileyen manyetik levitasyon standı. Bekleme salonu ve danışma masası için dikkat çekici sunum."
+    },
+    {
+      "slug": "optik-magaza",
+      "icon": "👓",
+      "name": "Optik Mağazaları",
+      "detail": "Gözlük çerçeve teşhiri",
+      "intro": "Optik mağazalarında raflar birbirine çok benzeyen onlarca çerçeveyle dolar. Levitasyon standı, öne çıkarmak istediğiniz tek modeli bu tekdüzelikten ayırır.",
+      "points": [
+        "Dönen çerçeve, tasarımını ve profilini yandan da gösterir — sabit teşhirde görünmeyen açı budur.",
+        "Yeni sezon veya yüksek marjlı modeller için vitrinde ayrıcalıklı bir alan yaratır.",
+        "Gözlük ağırlıkları için PCD200 ve PCD350H modelleri uygundur."
+      ],
+      "seoTitle": "Optik Mağaza Vitrini için Levitasyon Gözlük Standı | PCD",
+      "seoDescription": "Gözlük çerçevesini havada sergileyen manyetik levitasyon standı. Optik mağaza vitrinlerinde öne çıkarmak istediğiniz modeli vitrinin merkezine taşır."
+    },
+    {
+      "slug": "kafe-tatli",
+      "icon": "☕",
+      "name": "Kafe & Tatlı",
+      "detail": "Yenilikçi ürün sunumu",
+      "intro": "Kafe ve tatlıcılıkta ürün fotoğrafı, reklamın kendisidir. Havada dönen bir sunum, müşterinin telefonunu çıkarmasını sağlayan türden bir detaydır.",
+      "points": [
+        "İmza ürününüz için paylaşılmaya değer bir sunum yaratır.",
+        "Tezgah üstünde kalıcı bir ilgi odağı oluşturur; menüdeki öne çıkan ürünü sessizce satar.",
+        "Sunum tabağı ve ürün ağırlığına göre PCD500 veya PCD1000 tercih edilir."
+      ],
+      "seoTitle": "Kafe ve Pastane için Uçan Ürün Sunum Standı | PCD",
+      "seoDescription": "Kafe ve tatlı işletmeleri için manyetik levitasyon sunum standı. İmza ürününüzü havada sergileyerek müşterilerin paylaşmak isteyeceği bir sunum oluşturun."
+    },
+    {
+      "slug": "avm-magazasi",
+      "icon": "🛍️",
+      "name": "AVM Mağazaları",
+      "detail": "Dikkat çekici vitrinler",
+      "intro": "AVM vitrinlerinde bir mağazanın yanından geçen kişiyi durdurmak için birkaç saniyesi vardır. Hareketli bir vitrin, bu saniyeleri kazanmanın en doğrudan yoludur.",
+      "points": [
+        "Geçiş trafiğini durdurur: hareketli vitrin, sabit vitrine göre belirgin biçimde daha fazla bakış alır.",
+        "Kampanya ve sezon ürününü vitrinin merkezine taşır.",
+        "Çanta ve ayakkabı gibi ağır ürünler için PCD1000, küçük ürünler için PCD500 uygundur."
+      ],
+      "seoTitle": "AVM Mağaza Vitrini için Manyetik Levitasyon Stant | PCD",
+      "seoDescription": "AVM mağazalarında yoldan geçeni durduran uçan vitrin standı. Manyetik levitasyon ile ürününüzü vitrinde havada sergileyin, geçiş trafiğini içeri çekin."
+    },
+    {
+      "slug": "kurumsal-promosyon",
+      "icon": "🏢",
+      "name": "Kurumsal Promosyon",
+      "detail": "Logolu özel maketler",
+      "intro": "Kurumsal alanlarda marka görünürlüğü çoğu zaman duvardaki bir logoya indirgenir. Havada dönen özel üretim bir maket, aynı işi çok daha akılda kalıcı biçimde yapar.",
+      "points": [
+        "Markanıza özel maket ve logo tasarımıyla üretim yapılabilir.",
+        "Ofis lobisi, toplantı odası ve kurumsal etkinlikler için kalıcı bir marka objesi olur.",
+        "Özel projelerde kapasite ihtiyacına göre PCD1000 veya PCD2000 kullanılır."
+      ],
+      "seoTitle": "Kurumsal Promosyon için Logolu Levitasyon Standı | PCD",
+      "seoDescription": "Kurumsal ofis, lobi ve etkinlikler için markaya özel uçan maket ve logolu manyetik levitasyon standı. Özel üretim promosyon çözümleri."
+    },
+    {
+      "slug": "reklam-mimarlik",
+      "icon": "🎨",
+      "name": "Reklam & Mimarlık",
+      "detail": "Konsept tasarım iş birlikleri",
+      "intro": "Reklam ve mimarlık projelerinde levitasyon, hazır bir üründen çok bir tasarım malzemesidir. PCD, konsepti sizin belirlediğiniz projelerde teknik tarafı üstlenir.",
+      "points": [
+        "Mimari maket, ürün lansmanı ve sergi tasarımlarında özel çözümler üretilir.",
+        "Kapasite, uçuş yüksekliği ve taban tasarımı projeye göre özelleştirilebilir.",
+        "Standart modellerin dışındaki ihtiyaçlar için doğrudan iletişime geçmeniz yeterlidir."
+      ],
+      "seoTitle": "Reklam Ajansı ve Mimarlık Projeleri için Levitasyon Çözümleri | PCD",
+      "seoDescription": "Reklam ajansları ve mimarlık ofisleri için özel konsept manyetik levitasyon uygulamaları. Maket, ürün lansmanı ve mekân tasarımı iş birlikleri."
+    }
   ]
 }

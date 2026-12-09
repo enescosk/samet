@@ -1,0 +1,47 @@
+# main dalına her commit'te siteyi derleyip Cloudflare Workers'a yayınlar.
+#
+# Bu, /admin panelinden (Decap CMS) yapılan içerik değişikliklerinin de
+# otomatik olarak siteye çıkmasını sağlar: panel GitHub'a commit atar,
+# bu akış da commit'i alıp yayınlar.
+#
+# Gereken repo secret'ı (Settings → Secrets and variables → Actions):
+#   CLOUDFLARE_API_TOKEN — Cloudflare'de "Edit Cloudflare Workers" şablonuyla
+#   üretilen token.
+
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  # Gerektiğinde Actions sekmesinden elle de çalıştırılabilsin.
+  workflow_dispatch:
+
+# Aynı anda tek bir deploy çalışsın; arka arkaya gelen commit'lerde
+# eski çalışma iptal edilmeden tamamlanır, sıraya alınır.
+concurrency:
+  group: deploy-main
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Bağımlılıkları kur
+        run: npm ci
+
+      - name: Derle
+        run: npm run build
+
+      - name: Cloudflare Workers'a yayınla
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}

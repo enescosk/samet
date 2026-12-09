@@ -1,10 +1,14 @@
 {
   "items": [
     {
+      "slug": "pcd200",
       "name": "PCD200",
       "height": "2 cm",
       "capacity": "200 gram",
       "description": "Küçük ve hafif ürünler için giriş seviyesi model.",
+      "intro": "PCD200, manyetik levitasyon stant ailesinin giriş seviyesi modelidir. 200 grama kadar olan küçük ve hafif ürünleri 2 santimetre yükseklikte, temassız biçimde havada tutar ve yavaşça döndürür. Vitrin içinde tek bir ürünü öne çıkarmak isteyen kuyumcular ve optik mağazaları için en ekonomik başlangıç noktasıdır.",
+      "seoTitle": "PCD200 Manyetik Levitasyon Stant — 200 gr / 2 cm Uçuş",
+      "seoDescription": "PCD200 manyetik levitasyon standı 200 grama kadar ürünleri 2 cm havada döndürerek sergiler. Yüzük, küçük takı ve gözlük teşhiri için giriş seviyesi uçan stant.",
       "uses": [
         "Yüzük",
         "Küçük takı",
@@ -15,10 +19,14 @@
       "highlighted": false
     },
     {
+      "slug": "pcd350-l",
       "name": "PCD350-L",
       "height": "2 cm",
       "capacity": "350 gram",
       "description": "Orta seviye küçük ürünler için premium çözüm.",
+      "intro": "PCD350-L, PCD200 ile aynı 2 santimetrelik zarif uçuş yüksekliğini korurken taşıma kapasitesini 350 grama çıkarır. Parfüm şişesi, saat veya orta boy takı gibi biraz daha ağır ürünleri güvenle havada tutar. Alçak uçuş yüksekliği sayesinde raf içi ve kapalı vitrin uygulamalarında çok yer kaplamaz.",
+      "seoTitle": "PCD350-L Uçan Stant — 350 gr Kapasite, 2 cm Yükseklik",
+      "seoDescription": "PCD350-L levitasyon standı 350 grama kadar takı, parfüm ve saat gibi ürünleri 2 cm havada sergiler. Vitrin ve lansmanlar için premium uçan vitrin çözümü.",
       "uses": [
         "Takı",
         "Parfüm",
@@ -29,10 +37,14 @@
       "highlighted": false
     },
     {
+      "slug": "pcd350h",
       "name": "PCD350H",
       "height": "4 cm",
       "capacity": "350 gram",
       "description": "Daha yüksek uçuş mesafesiyle dikkat çeken bir sunum.",
+      "intro": "PCD350H, PCD350-L ile aynı 350 gram kapasiteyi iki katı uçuş yüksekliğiyle sunar. Ürün ile taban arasındaki 4 santimetrelik boşluk, levitasyon etkisini uzaktan bakan müşteride çok daha net hissettirir. Açık vitrinlerde ve tezgah üstü teşhirlerde tercih edilen modeldir.",
+      "seoTitle": "PCD350H Levitasyon Stant — 350 gr / 4 cm Yüksek Uçuş",
+      "seoDescription": "PCD350H manyetik levitasyon standı 350 gramlık ürünleri 4 cm yükseklikte havada döndürür. Takı, gözlük ve kozmetik teşhiri için dikkat çekici uçan stant.",
       "uses": [
         "Takı",
         "Gözlük",
@@ -43,10 +55,14 @@
       "highlighted": false
     },
     {
+      "slug": "pcd500",
       "name": "PCD500",
       "height": "4 cm",
       "capacity": "500 gram",
       "description": "Daha güçlü ve geniş kullanım alanına sahip her sektöre hitap eden popüler model.",
+      "intro": "PCD500, PCD ürün ailesinin en çok tercih edilen modelidir. 500 gramlık taşıma kapasitesi ile 4 santimetrelik uçuş yüksekliğini dengede birleştirir; bu da onu parfümden ayakkabıya, saatten takı mankenine kadar çok farklı ürün tipinde kullanılabilir kılar. Hangi modelle başlayacağınızdan emin değilseniz, doğru cevap genellikle PCD500 olur.",
+      "seoTitle": "PCD500 Manyetik Levitasyon Stant — En Çok Tercih Edilen Model",
+      "seoDescription": "PCD500 uçan stant 500 grama kadar parfüm, saat, ayakkabı ve kuyum ürünlerini 4 cm havada sergiler. Her sektöre uyan, en popüler manyetik levitasyon standı.",
       "uses": [
         "Parfüm",
         "Saat",
@@ -57,10 +73,14 @@
       "highlighted": true
     },
     {
+      "slug": "pcd1000",
       "name": "PCD1000",
       "height": "4 cm",
       "capacity": "1000 gram",
       "description": "Ağır ürünler ve geniş vitrin uygulamaları için.",
+      "intro": "PCD1000, bir kilograma kadar olan ürünler için tasarlanmış güçlü bir manyetik levitasyon standıdır. Çanta, ayakkabı ve hacimli kuyum teşhir mankenleri gibi ağırlığı yüksek ürünleri 4 santimetre havada, dengeli biçimde döndürür. Geniş vitrinlerde ve fuar alanlarında ana teşhir ürününü taşımak için kullanılır.",
+      "seoTitle": "PCD1000 Uçan Stant — 1 kg Kapasiteli Levitasyon Vitrini",
+      "seoDescription": "PCD1000 manyetik levitasyon standı 1 kilograma kadar çanta, ayakkabı ve kuyum ürünlerini havada sergiler. Geniş vitrin ve fuar uygulamaları için güçlü model.",
       "uses": [
         "Çanta",
         "Ayakkabı",
@@ -71,10 +91,14 @@
       "highlighted": false
     },
     {
+      "slug": "pcd2000",
       "name": "PCD2000",
       "height": "5 cm",
       "capacity": "2000 gram",
       "description": "Yüksek taşıma kapasitesine sahip büyük model.",
+      "intro": "PCD2000, ürün ailesinin en yüksek taşıma kapasitesine sahip modelidir. 2 kilograma kadar olan ağır ve hacimli ürünleri 5 santimetre yükseklikte havada tutar. Büyük ölçekli fuar stantları, markaya özel maketler ve standart modellerin kapasitesinin yetmediği özel projeler için üretilmiştir.",
+      "seoTitle": "PCD2000 Levitasyon Stant — 2 kg Taşıma Kapasitesi",
+      "seoDescription": "PCD2000 manyetik levitasyon standı 2 kilograma kadar ürünleri 5 cm havada sergiler. Büyük fuar uygulamaları ve markaya özel projeler için en yüksek kapasiteli model.",
       "uses": [
         "Çanta",
         "Özel Fuar Uygulamaları",
@@ -85,10 +109,14 @@
       "highlighted": false
     },
     {
+      "slug": "pcd500h",
       "name": "PCD500H",
       "height": "8 cm",
       "capacity": "500 gram",
       "description": "En güçlü ve en yüksek uçuşlu modelimiz.\n\nFark yaratan, her alanda dikkatleri çeken sunumlar için.",
+      "intro": "PCD500H, tüm ürün ailesi içinde en yüksek uçuş mesafesine sahip modeldir. 500 gramlık ürünü tam 8 santimetre havada tutar; bu mesafe, levitasyonun bir efekt değil gerçek bir fizik olayı olduğunu izleyene anında anlatır. Premium çanta, pırlanta teşhiri ve dikkat çekmenin birinci öncelik olduğu fuar sunumları için tasarlanmıştır.",
+      "seoTitle": "PCD500H Manyetik Levitasyon Stant — 8 cm ile En Yüksek Uçuş",
+      "seoDescription": "PCD500H, 500 gramlık ürünleri 8 cm yükseklikte havada sergileyen en gösterişli uçan stant modelidir. Premium vitrin, pırlanta ve fuar sunumları için.",
       "uses": [
         "Özel Fuar Uygulamaları",
         "Premium Çanta",

@@ -1,5 +1,6 @@
+import { Link } from 'react-router-dom'
 import { Mail } from 'lucide-react'
-import { brand } from '../../data/content'
+import { brand, products } from '../../data/content'
 import logo from '../../assets/logo.png'
 
 function Instagram({ size = 16 }: { size?: number }) {
@@ -13,19 +14,20 @@ function Instagram({ size = 16 }: { size?: number }) {
 }
 
 const footerLinks = [
-  { label: 'Nasıl Çalışır', href: '#how-it-works' },
-  { label: 'Modeller', href: '#models' },
-  { label: 'Özel Projeler', href: '#projects' },
-  { label: 'Sektörler', href: '#sectors' },
-  { label: 'SSS', href: '#faq' },
-  { label: 'İletişim', href: '#contact' },
+  { label: 'Manyetik Levitasyon Stant', to: '/manyetik-levitasyon-stant' },
+  { label: 'Modeller', to: '/urunler' },
+  { label: 'Sektörler', to: '/sektorler' },
+  { label: 'Özel Projeler', to: '/#projects' },
+  { label: 'Referanslar', to: '/#references' },
+  { label: 'SSS', to: '/sss' },
+  { label: 'İletişim', to: '/#contact' },
 ]
 
 export default function Footer() {
   return (
     <footer className="border-t border-brand-500/15 py-14 bg-gradient-to-b from-transparent to-ink-900">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid md:grid-cols-3 gap-10 mb-10">
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-10 mb-10">
           {/* Brand */}
           <div>
             <div className="mb-4">
@@ -47,12 +49,30 @@ export default function Footer() {
             <ul className="space-y-2">
               {footerLinks.map((l) => (
                 <li key={l.label}>
-                  <a
-                    href={l.href}
+                  <Link
+                    to={l.to}
                     className="text-slate-400 hover:text-brand-300 text-sm transition-colors"
                   >
                     {l.label}
-                  </a>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Model sayfalarına doğrudan bağlantı: arama motorunun her model
+              sayfasını sitenin her yerinden bulabilmesini sağlar. */}
+          <div>
+            <p className="text-brand-300 text-xs uppercase tracking-[0.25em] mb-4">Modeller</p>
+            <ul className="space-y-2">
+              {products.map((p) => (
+                <li key={p.slug}>
+                  <Link
+                    to={`/urunler/${p.slug}`}
+                    className="text-slate-400 hover:text-brand-300 text-sm transition-colors tabular-nums"
+                  >
+                    {p.name}
+                  </Link>
                 </li>
               ))}
             </ul>

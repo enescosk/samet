@@ -1,17 +1,21 @@
 import { useState, useEffect } from 'react'
+import { Link } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Menu, X } from 'lucide-react'
 import Button from '../ui/Button'
 import { brand } from '../../data/content'
 import logo from '../../assets/logo.png'
 
+// Artık gerçek sayfa adresleri: her biri arama motorunda ayrı ayrı
+// indekslenebilen bir URL. Ana sayfa içi bölümlere "/#bolum" ile gidilir;
+// ScrollManager bu çapaları alt sayfalardan da çalıştırır.
 const navLinks = [
-  { label: 'Nasıl Çalışır', href: '#how-it-works' },
-  { label: 'Modeller', href: '#models' },
-  { label: 'Özel Projeler', href: '#projects' },
-  { label: 'Referanslar', href: '#references' },
-  { label: 'Sektörler', href: '#sectors' },
-  { label: 'SSS', href: '#faq' },
+  { label: 'Nasıl Çalışır', to: '/manyetik-levitasyon-stant' },
+  { label: 'Modeller', to: '/urunler' },
+  { label: 'Sektörler', to: '/sektorler' },
+  { label: 'Özel Projeler', to: '/#projects' },
+  { label: 'Referanslar', to: '/#references' },
+  { label: 'SSS', to: '/sss' },
 ]
 
 export default function Navbar() {
@@ -35,8 +39,8 @@ export default function Navbar() {
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16 md:h-20">
-          <a
-            href="#"
+          <Link
+            to="/"
             className="flex items-center group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 focus-visible:rounded-lg"
           >
             <img
@@ -44,17 +48,17 @@ export default function Navbar() {
               alt={brand.fullName}
               className="h-10 md:h-12 w-auto opacity-90 group-hover:opacity-100 transition-opacity"
             />
-          </a>
+          </Link>
 
           <nav className="hidden md:flex items-center gap-1" aria-label="Ana menü">
             {navLinks.map((link) => (
-              <a
+              <Link
                 key={link.label}
-                href={link.href}
+                to={link.to}
                 className="px-3.5 py-2 text-sm text-slate-300 hover:text-brand-300 transition-colors rounded-lg hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400"
               >
                 {link.label}
-              </a>
+              </Link>
             ))}
           </nav>
 
@@ -68,7 +72,7 @@ export default function Navbar() {
             >
               {brand.instagram}
             </a>
-            <Button href="#contact" size="sm">
+            <Button href="/#contact" size="sm">
               {brand.ctaPrimary}
             </Button>
           </div>
@@ -97,14 +101,14 @@ export default function Navbar() {
           >
             <div className="px-4 py-4 space-y-1">
               {navLinks.map((link) => (
-                <a
+                <Link
                   key={link.label}
-                  href={link.href}
+                  to={link.to}
                   onClick={() => setMenuOpen(false)}
                   className="block px-4 py-3 text-slate-300 hover:text-brand-300 hover:bg-white/5 rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400"
                 >
                   {link.label}
-                </a>
+                </Link>
               ))}
               <div className="pt-3 border-t border-white/10 flex flex-col gap-2">
                 <a
@@ -116,7 +120,7 @@ export default function Navbar() {
                 >
                   {brand.instagram}
                 </a>
-                <Button href="#contact" className="w-full justify-center">
+                <Button href="/#contact" className="w-full justify-center">
                   {brand.ctaPrimary}
                 </Button>
               </div>

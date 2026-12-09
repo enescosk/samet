@@ -4,12 +4,282 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="robots" content="noindex" />
+    <link rel="icon" type="image/png" href="/logo.png" />
     <title>PCD — İçerik Yönetimi</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      /* Marka paleti — tailwind.config.js ile aynı değerler. */
+      :root {
+        --ink-900: #050507;
+        --ink-800: #0a0a10;
+        --ink-700: #111118;
+        --brand-200: #f3d98a;
+        --brand-300: #ecc24c;
+        --brand-500: #c8a24a;
+        --brand-700: #866826;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        min-height: 100%;
+        background: var(--ink-900);
+        font-family: Inter, system-ui, -apple-system, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      /* ── Açılış ekranı ────────────────────────────────────────────────────
+         decap-cms.js birkaç MB; inene kadar sayfa bomboş beyaz kalıyordu.
+         Bu katman CMS kendini #nc-root içine bastığı anda kaldırılır
+         (aşağıdaki MutationObserver). */
+      #boot {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 22px;
+        background:
+          radial-gradient(900px 500px at 50% -10%, rgba(200, 162, 74, 0.16), transparent 70%),
+          var(--ink-900);
+        transition: opacity 0.35s ease;
+      }
+
+      #boot[hidden] {
+        display: none;
+      }
+
+      #boot.is-leaving {
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      #boot img {
+        width: 104px;
+        height: auto;
+        opacity: 0.92;
+        animation: boot-float 4.5s ease-in-out infinite;
+      }
+
+      #boot .title {
+        font-family: 'Playfair Display', Georgia, serif;
+        font-size: 20px;
+        font-weight: 600;
+        letter-spacing: 0.01em;
+        color: #fff;
+        margin: 0;
+      }
+
+      #boot .subtitle {
+        font-size: 13px;
+        color: #8b8b97;
+        margin: -14px 0 0;
+      }
+
+      #boot .bar {
+        width: 168px;
+        height: 2px;
+        border-radius: 2px;
+        background: rgba(255, 255, 255, 0.09);
+        overflow: hidden;
+      }
+
+      #boot .bar span {
+        display: block;
+        width: 40%;
+        height: 100%;
+        border-radius: 2px;
+        background: linear-gradient(90deg, var(--brand-700), var(--brand-300), var(--brand-700));
+        animation: boot-slide 1.25s ease-in-out infinite;
+      }
+
+      @keyframes boot-float {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-10px);
+        }
+      }
+
+      @keyframes boot-slide {
+        0% {
+          transform: translateX(-110%);
+        }
+        100% {
+          transform: translateX(310%);
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        #boot img,
+        #boot .bar span {
+          animation: none;
+        }
+      }
+
+      /* CMS yüklenemezse kullanıcıyı boş ekranda bırakmamak için. */
+      #boot .failed {
+        display: none;
+        max-width: 420px;
+        text-align: center;
+        font-size: 13px;
+        line-height: 1.6;
+        color: #c9c9d2;
+        padding: 0 24px;
+      }
+
+      #boot.has-failed .bar,
+      #boot.has-failed .subtitle {
+        display: none;
+      }
+
+      #boot.has-failed .failed {
+        display: block;
+      }
+
+      /* ── Giriş ekranı ─────────────────────────────────────────────────────
+         Decap'in sınıf adları emotion tarafından üretilir (css-xxxxx) ama
+         bileşen etiketini de taşır: "css-no93ty-StyledAuthenticationPage".
+         Bu etiket sürüm atlamalarında sabit kaldığı için seçicilerimizi
+         ona bağlıyoruz. Sadece GİRİŞ ekranını markalıyoruz; panelin kendi
+         açık temalı editör arayüzüne dokunmuyoruz. */
+      [class*='StyledAuthenticationPage'] {
+        background:
+          radial-gradient(900px 500px at 50% -5%, rgba(200, 162, 74, 0.18), transparent 70%),
+          var(--ink-900) !important;
+        min-height: 100vh;
+      }
+
+      /* Logo, Decap'in varsayılanında çok büyük duruyor. */
+      [class*='CustomIconWrapper'] {
+        width: auto !important;
+        height: auto !important;
+      }
+
+      [class*='CustomIconWrapper'] img {
+        max-width: 160px !important;
+        max-height: 160px !important;
+        width: auto !important;
+        height: auto !important;
+      }
+
+      /* "GitHub ile Giriş" butonu — sitedeki birincil buton ile aynı dil. */
+      [class*='StyledAuthenticationPage'] [class*='LoginButton'] {
+        background: linear-gradient(90deg, var(--brand-300), var(--brand-500)) !important;
+        color: var(--ink-900) !important;
+        font-weight: 600 !important;
+        border-radius: 12px !important;
+        box-shadow: 0 10px 30px -10px rgba(200, 162, 74, 0.6) !important;
+        transition: filter 0.2s ease, transform 0.2s ease !important;
+      }
+
+      [class*='StyledAuthenticationPage'] [class*='LoginButton']:hover {
+        filter: brightness(1.07);
+        transform: translateY(-1px);
+      }
+
+      /* "Siteye geri git" linki ve Decap imzası, koyu zeminde okunur olsun. */
+      [class*='GoBackButtonStyle'],
+      [class*='GoBackButtonStyle'] [class*='ButtonText'] {
+        color: #9a9aa6 !important;
+      }
+
+      [class*='GoBackButtonStyle']:hover,
+      [class*='GoBackButtonStyle']:hover [class*='ButtonText'] {
+        color: var(--brand-200) !important;
+      }
+
+      [class*='NetlifyCreditIcon'] {
+        opacity: 0.35;
+        transition: opacity 0.2s ease;
+      }
+
+      [class*='NetlifyCreditIcon']:hover {
+        opacity: 0.7;
+      }
+    </style>
   </head>
   <body>
-    <!-- Netlify Identity: panele giriş için -->
-    <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
-    <!-- Decap CMS -->
-    <script src="https://unpkg.com/decap-cms@^3.8.4/dist/decap-cms.js"></script>
+    <div id="boot">
+      <img src="/logo.png" alt="" />
+      <p class="title">PCD İçerik Yönetimi</p>
+      <p class="subtitle">Panel yükleniyor…</p>
+      <div class="bar"><span></span></div>
+      <p class="failed">
+        Panel yüklenemedi. İnternet bağlantınızı kontrol edip sayfayı yenileyin.
+        Sorun sürerse içerik dosyaları GitHub üzerinden de düzenlenebilir.
+      </p>
+    </div>
+
+    <!-- Decap CMS: GitHub backend + Cloudflare Worker OAuth (/oauth, /oauth/callback) kullanır.
+         backend.base_url'i burada window.location.origin'den, çalışma anında
+         hesaplıyoruz (config.yml'e sabit domain yazmaya gerek kalmıyor —
+         Worker zaten sitenin kendisiyle aynı origin'de OAuth'u sunuyor). -->
+    <script>
+      window.CMS_MANUAL_INIT = true
+    </script>
+    <script
+      src="https://unpkg.com/decap-cms@^3.8.4/dist/decap-cms.js"
+      onerror="document.getElementById('boot')?.classList.add('has-failed')"
+    ></script>
+    <script>
+      if (window.CMS) {
+        CMS.init({
+          config: {
+            backend: {
+              base_url: window.location.origin,
+            },
+          },
+        })
+      }
+
+      // CMS kendini #nc-root içine bastığında açılış ekranını kaldır.
+      ;(function hideBootWhenReady() {
+        var boot = document.getElementById('boot')
+        if (!boot) return
+
+        var done = false
+        function dismiss() {
+          if (done) return
+          done = true
+          observer.disconnect()
+          boot.classList.add('is-leaving')
+          setTimeout(function () {
+            boot.hidden = true
+          }, 400)
+        }
+
+        function cmsMounted() {
+          var root = document.getElementById('nc-root')
+          return !!(root && root.childElementCount > 0)
+        }
+
+        var observer = new MutationObserver(function () {
+          if (cmsMounted()) dismiss()
+        })
+        observer.observe(document.body, { childList: true, subtree: true })
+
+        if (cmsMounted()) dismiss()
+
+        // Emniyet supabı: beklenmedik bir durumda açılış ekranı sonsuza
+        // kadar ekranı kaplamasın.
+        setTimeout(function () {
+          if (!done && !window.CMS) boot.classList.add('has-failed')
+        }, 15000)
+        setTimeout(dismiss, 25000)
+      })()
+    </script>
   </body>
 </html>
