@@ -5,6 +5,10 @@
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
-    "not_found_handling": "single-page-application"
+    "not_found_handling": "single-page-application",
+    // Adresler sonunda "/" olmadan sunulur: sitemap, canonical etiketleri ve
+    // site içi bağlantılar hep slash'sız biçimi kullanıyor. Varsayılan
+    // ayarda her biri fazladan bir 307 yönlendirmesine takılıyordu.
+    "html_handling": "drop-trailing-slash"
   }
 }
